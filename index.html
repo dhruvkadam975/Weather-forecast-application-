@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Weather Forecast</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for beautiful, professional icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Background overlay for dynamic weather effects -->
+    <div id="weather-background" class="weather-bg default-bg"></div>
+
+    <main class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo">
+                <i data-lucide="cloud-sun"></i>
+                Weather<span style="font-weight: 300;">App</span>
+            </h1>
+            <div class="search-container">
+                <div class="search-box">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" id="city-input" placeholder="Search for a city..." autocomplete="off">
+                </div>
+                <button id="location-btn" class="icon-btn" title="Use My Location">
+                    <i data-lucide="map-pin"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Loading State -->
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p style="font-size: 16px; font-weight: 500;">Fetching weather data...</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="error-message" class="hidden error-card glass-card">
+            <i data-lucide="alert-circle"></i>
+            <p id="error-text">City not found. Please try again.</p>
+        </div>
+
+        <!-- Main Weather Content -->
+        <section id="weather-content" class="weather-content hidden">
+            <!-- Left Column: Current Weather -->
+            <div class="current-weather glass-card fade-in">
+                <div class="current-header">
+                    <div class="location-info">
+                        <h2 id="city-name">--</h2>
+                        <p id="current-date">--</p>
+                    </div>
+                </div>
+                
+                <div class="weather-main">
+                    <div class="temp-container">
+                        <span id="temperature">--</span><span class="degree">°C</span>
+                    </div>
+                    <div class="weather-icon-container">
+                        <img id="current-icon" src="" alt="Weather Icon" class="main-icon hidden">
+                        <p id="weather-description">--</p>
+                    </div>
+                </div>
+                
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <div class="detail-icon"><i data-lucide="wind"></i></div>
+                        <div>
+                            <p class="detail-label">Wind</p>
+                            <p class="detail-value" id="wind-speed">-- km/h</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon"><i data-lucide="droplets"></i></div>
+                        <div>
+                            <p class="detail-label">Humidity</p>
+                            <p class="detail-value" id="humidity">--%</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon"><i data-lucide="eye"></i></div>
+                        <div>
+                            <p class="detail-label">Visibility</p>
+                            <p class="detail-value" id="visibility">-- km</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon"><i data-lucide="thermometer"></i></div>
+                        <div>
+                            <p class="detail-label">Feels like</p>
+                            <p class="detail-value" id="feels-like">-- °C</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Forecast & History -->
+            <div class="sidebar">
+                <div class="forecast-container glass-card fade-in delay-1">
+                    <h3>5-Day Forecast</h3>
+                    <div id="forecast-list" class="forecast-list">
+                        <!-- Populated dynamically by JS -->
+                    </div>
+                </div>
+
+                <div class="history-container glass-card fade-in delay-2">
+                    <div class="history-header">
+                        <h3>Recent Searches</h3>
+                        <button id="clear-history-btn" class="text-btn">Clear</button>
+                    </div>
+                    <ul id="search-history" class="history-list">
+                        <!-- Populated dynamically by JS -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
